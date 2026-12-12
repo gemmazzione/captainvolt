@@ -69,8 +69,8 @@ export const guide = [
     inBreve: [
       'Calore, odore di bruciato, annerimenti o crepitii sono segnali da non ignorare.',
       'Prima cosa: spegni l’apparecchio e, se puoi farlo senza toccare parti danneggiate, scollega la spina.',
-      'Gli apparecchi potenti vanno collegati direttamente alla presa a muro.',
-      'Presa annerita o deformata: non usarla e chiama un elettricista.',
+      'Il cattivo contatto può scaldare senza far scattare nessuna protezione.',
+      'Presa annerita, deformata o calda più volte: fuori servizio e verifica di un elettricista.',
     ],
     capitoli: [
       ['00:00', 'Segnali da non ignorare'], ['00:23', 'Cosa fare subito'], ['00:59', 'Cattivo contatto'], ['01:29', 'Sovraccarico della multipresa'],
@@ -78,34 +78,56 @@ export const guide = [
       ['04:13', 'Quando chiamare un elettricista'], ['04:47', 'Verifica professionale'], ['05:18', 'Prevenzione'],
     ],
     corpo: `
-<h2>I segnali da non ignorare</h2>
-<p>Una presa o una spina tiepida dopo un uso intenso può capitare; una presa <strong>calda al tatto</strong>, con odore di plastica bruciata, segni scuri, crepitii o una spina che si deforma, no. Sono segnali che qualcosa sta dissipando calore dove non dovrebbe.</p>
+<h2>Calda o troppo calda?</h2>
+<p>Un leggero aumento di temperatura può dipendere dall’apparecchio e dal tempo di utilizzo. Ma una presa difficile da toccare, con odore di plastica, annerimenti o deformazioni, richiede di interrompere subito l’uso.</p>
 
 <h2>Cosa fare subito</h2>
 <ul>
-  <li>Spegni l’apparecchio collegato.</li>
-  <li>Se la spina e la presa non sono danneggiate, scollega la spina tenendola dal corpo, non dal cavo.</li>
-  <li>Se vedi parti annerite, fuse o fumo, non toccarle: abbassa l’interruttore generale o quello della linea dal quadro.</li>
-  <li>Non usare più quella presa finché non è stata controllata.</li>
+  <li>Spegni l’apparecchio dal suo comando.</li>
+  <li>Se la spina non è deformata, non fa scintille e puoi raggiungerla senza toccare parti molto calde, scollegala afferrando il corpo della spina. Non tirare il cavo.</li>
+  <li>Se vedi fumo, scintille o plastica fusa, non avvicinare le mani: togli alimentazione dal quadro solo se puoi farlo in sicurezza e chiedi assistenza.</li>
 </ul>
 
-<h2>Le cause più comuni</h2>
-<p><strong>Cattivo contatto.</strong> Una spina che entra “lenta”, contatti allentati o usurati: il passaggio di corrente è più difficile e quel punto si scalda anche con carichi normali.</p>
-<p><strong>Sovraccarico.</strong> Troppi apparecchi sulla stessa presa o sulla stessa multipresa: le correnti si sommano. Stufette, forni, phon e bollitori assorbono molto e vanno collegati direttamente al muro.</p>
-<p><strong>Spina e presa non compatibili.</strong> Adattatori forzati o spine inserite a metà riducono la superficie di contatto e aumentano il riscaldamento.</p>
+<h2>Causa 1: il cattivo contatto</h2>
+<p>La corrente deve passare attraverso superfici metalliche ben accoppiate. Se la spina è inserita solo in parte, se i contatti sono usurati o se una connessione interna è allentata, la resistenza aumenta in un punto molto piccolo e il calore si concentra proprio lì.</p>
+<p>Attenzione: l’interruttore automatico può anche non scattare, perché la corrente complessiva può restare sotto il suo valore nominale mentre il punto difettoso continua a scaldarsi.</p>
 
-<h2>Il controllo che puoi fare da solo: guardare</h2>
-<p>Senza smontare niente, guarda la presa e la spina: colore, crepe, deformazioni, segni di bruciatura, cavo schiacciato o rovinato vicino alla spina. Se trovi uno di questi segni, quell’oggetto non va più usato.</p>
+<h2>Causa 2: il sovraccarico della multipresa</h2>
+<p>Il numero di fori non indica quanta potenza puoi collegare. Leggi il limite riportato sulla multipresa e confrontalo con la somma delle potenze degli apparecchi: una stufetta da 2000 W e un piccolo forno elettrico insieme possono superarlo rapidamente. Adattatori e multiprese collegati uno dentro l’altro aumentano i punti di contatto: per questo non vanno usati in cascata.</p>
+
+<h2>Causa 3: spina e presa non compatibili</h2>
+<p>Una spina non va forzata in una presa diversa né lasciata inclinata dal peso di un alimentatore. L’inserimento deve essere completo e stabile. Se la spina entra troppo facilmente, si muove o resta parzialmente fuori, non continuare a usarla e non piegare i contatti per farla stringere meglio: il componente va controllato e, se serve, sostituito.</p>
+
+<h2>Il controllo visivo, senza aprire niente</h2>
+<p>Con l’apparecchio spento e scollegato, osserva la placca, la spina e il primo tratto di cavo. Cerca zone annerite, plastica deformata, crepe, contatti ossidati, cavo schiacciato o guaina rotta. Controlla anche il punto in cui il cavo entra nella spina e nell’apparecchio: le piegature ripetute possono danneggiarlo.</p>
+
+<h2>Un confronto utile</h2>
+<p>Dopo che tutto si è raffreddato, e solo se spina e cavo non mostrano danni, collega lo stesso apparecchio a un’altra presa in buone condizioni. Se il calore ricompare, il problema potrebbe essere nel cavo o nella spina dell’apparecchio. Se compare solo sulla prima presa, quella presa resta fuori servizio fino alla verifica.</p>
+<p>Questo confronto non sostituisce le misure di un elettricista e non va fatto se ci sono bruciature, deformazioni, odore forte o scintille.</p>
 
 <h2>Errori da evitare</h2>
 <ul>
-  <li>Continuare a usare la presa “tanto funziona”.</li>
-  <li>Aprire la presa o la placca per “stringere i fili”.</li>
-  <li>Risolvere con un’altra multipresa o con un adattatore.</li>
+  <li>Aprire la presa per stringere i morsetti se non sei qualificato.</li>
+  <li>Spruzzare detergenti o lubrificanti nei contatti.</li>
+  <li>Coprire una presa calda con mobili o tessuti.</li>
+  <li>Mettere nastro su un cavo danneggiato per continuare a usarlo.</li>
+  <li>Sostituire la multipresa con una “più potente” senza sapere se presa a muro e circuito sono adeguati.</li>
+  <li>Considerare il salvavita una garanzia contro ogni surriscaldamento: un cattivo contatto localizzato può scaldare senza far intervenire nessuna protezione.</li>
 </ul>
 
 <h2>Quando chiamare un elettricista</h2>
-<p>Se la presa è annerita, deformata, se il calore si ripete o se scatta una protezione del quadro, serve una verifica professionale: l’elettricista controlla i collegamenti e la linea con gli strumenti adatti e sostituisce le parti danneggiate. Se le prese in casa non bastano, può anche aggiungerne di nuove dove servono.</p>`,
+<p>Se la presa si scalda più volte, se la spina non resta stabile, se senti crepitii, se compaiono annerimenti, odore di bruciato, plastica fusa o scintille, o se la placca è molto calda. Serve una verifica anche quando più prese dello stesso ambiente danno problemi, quando gli interruttori scattano senza una causa evidente o quando l’impianto è vecchio e alimenta carichi elevati.</p>
+<p>Il professionista può disalimentare il circuito, controllare serraggio e stato dei contatti, misurare il carico, verificare la protezione e sostituire i componenti danneggiati.</p>
+
+<h2>Prevenzione</h2>
+<ul>
+  <li>Usa gli apparecchi potenti su prese adatte e in buone condizioni.</li>
+  <li>Niente adattatori in cascata; leggi la potenza massima delle multiprese.</li>
+  <li>Inserisci sempre completamente le spine e non lasciare alimentatori pesanti sospesi sulla presa.</li>
+  <li>Tieni cavi e multiprese lontani da acqua, schiacciamenti e fonti di calore.</li>
+  <li>Ogni tanto controlla spine e cavi degli apparecchi che usi di più: stufette, forni portatili, ferri da stiro, asciugacapelli.</li>
+</ul>
+`,
   },
   {
     id: 'fotovoltaico',

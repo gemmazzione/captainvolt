@@ -24,10 +24,11 @@
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
   <div class="wrap">
-    <a class="marchio" href="../index.html"><img src="../img/avatar.webp" alt="" width="42" height="42">CAPTAIN VOLT</a>
+    <a class="marchio" href="../index.html"><img src="../img/avatar.webp" alt="" width="42" height="42"><span>CAPTAIN VOLT</span></a>
     <nav class="menu" aria-label="Menu principale">
       <a href="../index.html#temi" aria-current="page">Temi</a>
       <a href="../index.html#guide">Guide</a>
+      <a href="../glossario.html">Glossario</a>
       <a href="../index.html#chi">Chi siamo</a>
       <a class="cta" href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">Iscriviti</a>
     </nav>
@@ -42,8 +43,8 @@
 </div></div>
 <section><div class="wrap">
   <div class="sez-titolo"><h2>Guide e video lunghi</h2></div><div class="griglia lunghi"><a class="video" href="../guide/fotovoltaico.html">
-  <div class="cop"><img src="../img/L002.webp" alt="" loading="lazy" width="640" height="360"><span class="etichetta presto" data-uscita="2026-12-12">In uscita il 12 dicembre</span></div>
-  <div class="corpo"><h3>Fotovoltaico nel 2026: quanto si risparmia e in quanti anni rientra la spesa</h3><p>Un esempio completo su un impianto domestico, dall’autoconsumo alla batteria.</p><p><strong>Leggi la guida →</strong></p></div>
+  <div class="cop"><img src="../img/L002.webp" alt="" loading="lazy" width="640" height="360"></div>
+  <div class="corpo"><span class="etichetta presto" data-uscita="2026-12-12">In uscita il 12 dicembre</span><h3>Fotovoltaico nel 2026: quanto si risparmia e in quanti anni rientra la spesa</h3><p>Un esempio completo su un impianto domestico, dall’autoconsumo alla batteria.</p><p class="leggi">Leggi la guida →</p></div>
 </a></div>
   
   
@@ -58,7 +59,7 @@
     <p class="avviso">Contenuto informativo. Gli interventi sugli impianti devono essere eseguiti da personale qualificato.</p>
     <div class="righe">
       <span>© 2026 Captain Volt · Spiegazioni di elettricità per la casa</span>
-      <span class="social"><a href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@captainvoltitalia" rel="noopener">TikTok</a></span>
+      <span class="social"><a href="../glossario.html">Glossario</a><a href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@captainvoltitalia" rel="noopener">TikTok</a></span>
     </div>
     <p style="margin:0;font-size:.8rem">Questo sito non usa cookie né statistiche. I video si caricano da YouTube solo quando premi play.</p>
   </div>
@@ -74,7 +75,7 @@ document.querySelectorAll('.lite').forEach(function (b) {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
     f.title = b.dataset.titolo; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-    var d = document.createElement('div'); d.className = 'lite'; d.appendChild(f); b.replaceWith(d);
+    var d = document.createElement('div'); d.className = b.className; d.appendChild(f); b.replaceWith(d);
   }, { once: true });
 });
 </script>

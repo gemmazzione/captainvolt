@@ -1,8 +1,14 @@
-// Genera le pagine HTML del sito a partire da dati.mjs e guide.mjs.
+// Genera le pagine HTML del sito a partire da dati.mjs, guide.mjs, guide-short.mjs e glossario.mjs.
 // Uso: node build.mjs   (nessuna dipendenza)
 import fs from 'node:fs/promises';
 import { social, avviso, temi, video } from './dati.mjs';
-import { guide } from './guide.mjs';
+import { guide as guideLunghe } from './guide.mjs';
+import { schede } from './guide-short.mjs';
+import { glossario } from './glossario.mjs';
+
+// Ogni short con una scheda scritta punta alla sua pagina.
+for (const sc of schede) { const v = video.find((x) => x.id === sc.video); if (v) v.guida = sc.id; }
+const guide = [...guideLunghe, ...schede.map((sc) => ({ ...sc, breve: true }))];
 
 const SITO = 'https://gemmazzione.github.io/captainvolt/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -48,10 +54,11 @@ ${jsonld}
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
   <div class="wrap">
-    <a class="marchio" href="${r}index.html"><img src="${r}img/avatar.webp" alt="" width="42" height="42">CAPTAIN VOLT</a>
+    <a class="marchio" href="${r}index.html"><img src="${r}img/avatar.webp" alt="" width="42" height="42"><span>CAPTAIN VOLT</span></a>
     <nav class="menu" aria-label="Menu principale">
       ${voce('index.html#temi', 'Temi', 'temi')}
       ${voce('index.html#guide', 'Guide', 'guide')}
+      ${voce('glossario.html', 'Glossario', 'glossario')}
       ${voce('index.html#chi', 'Chi siamo', 'chi')}
       <a class="cta" href="${social.youtube}" rel="noopener">Iscriviti</a>
     </nav>
@@ -65,7 +72,7 @@ ${corpo}
     <p class="avviso">${esc(avviso)}</p>
     <div class="righe">
       <span>© ${new Date().getFullYear()} Captain Volt · Spiegazioni di elettricità per la casa</span>
-      <span class="social"><a href="${social.youtube}" rel="noopener">YouTube</a><a href="${social.tiktok}" rel="noopener">TikTok</a></span>
+      <span class="social"><a href="${r}glossario.html">Glossario</a><a href="${social.youtube}" rel="noopener">YouTube</a><a href="${social.tiktok}" rel="noopener">TikTok</a></span>
     </div>
     <p style="margin:0;font-size:.8rem">Questo sito non usa cookie né statistiche. I video si caricano da YouTube solo quando premi play.</p>
   </div>
@@ -81,7 +88,7 @@ document.querySelectorAll('.lite').forEach(function (b) {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
     f.title = b.dataset.titolo; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-    var d = document.createElement('div'); d.className = 'lite'; d.appendChild(f); b.replaceWith(d);
+    var d = document.createElement('div'); d.className = b.className; d.appendChild(f); b.replaceWith(d);
   }, { once: true });
 });
 </script>
@@ -96,22 +103,22 @@ function copertina(v, r) {
 
 function scheda(v, r) {
   const uscita = `<span class="etichetta presto" data-uscita="${v.data}">In uscita il ${dataIt(v.data)}</span>`;
-  const tag = '';
-  const href = v.guida ? `${r}guide/${v.guida}.html` : ytUrl(v);
+    const href = v.guida ? `${r}guide/${v.guida}.html` : ytUrl(v);
   const rel = v.guida ? '' : ' rel="noopener"';
   return `<a class="video" href="${href}"${rel}>
-  <div class="cop"><img src="${copertina(v, r)}" alt="" loading="lazy" width="${v.tipo === 'short' ? 360 : 640}" height="${v.tipo === 'short' ? 640 : 360}">${tag}${uscita}</div>
-  <div class="corpo"><h3>${esc(v.titolo)}</h3>${v.descr ? `<p>${esc(v.descr)}</p>` : ''}${v.guida ? '<p><strong>Leggi la guida →</strong></p>' : ''}</div>
+  <div class="cop"><img src="${copertina(v, r)}" alt="" loading="lazy" width="${v.tipo === 'short' ? 360 : 640}" height="${v.tipo === 'short' ? 640 : 360}"></div>
+  <div class="corpo">${uscita}<h3>${esc(v.titolo)}</h3>${v.descr ? `<p>${esc(v.descr)}</p>` : ''}${v.guida ? `<p class="leggi">${v.tipo === 'short' ? 'Leggi la scheda' : 'Leggi la guida'} →</p>` : ''}</div>
 </a>`;
 }
 
 function schedaTema(t, r) {
   const n = video.filter((v) => v.tema === t.id).length;
-  return `<a class="tema" href="${r}temi/${t.id}.html">
+  return `<a class="modulo${n ? ' acceso' : ''}" href="${r}temi/${t.id}.html">
+  <span class="leva" aria-hidden="true"><span></span></span>
   <span class="icona">${icone[t.icona]}</span>
   <h3>${esc(t.titolo)}</h3>
   <p>${esc(t.breve)}</p>
-  <span class="conta">${n ? `${n} video →` : 'In arrivo →'}</span>
+  <span class="conta">${n ? `${n} video` : 'In arrivo'}</span>
 </a>`;
 }
 
@@ -133,7 +140,6 @@ const home = pagina({
 <section class="hero">
   <div class="wrap">
     <div class="testo">
-      <span class="occhiello">Elettricità di casa</span>
       <h1>Capire l’impianto di casa, <em>senza rischi</em>.</h1>
       <p class="lead">Salvavita che scatta, presa che scalda, bolletta da decifrare: Captain Volt te lo spiega in modo semplice, con video brevi e guide pratiche. Tu guardi e capisci, gli interventi li lasci a chi è qualificato.</p>
       ${bottoniSocial}
@@ -142,10 +148,26 @@ const home = pagina({
   </div>
 </section>
 
+<section class="problemi" aria-labelledby="titolo-problemi">
+  <div class="wrap">
+    <div class="sez-titolo"><div><h2 id="titolo-problemi">Hai un problema? Parti da qui</h2><p class="sottotitolo">Scegli cosa sta succedendo: ti portiamo alla spiegazione giusta, con cosa puoi fare in sicurezza e quando chiamare un elettricista.</p></div></div>
+    <ul class="sintomi">
+      <li><a href="guide/contatore-stacca.html"><span>È saltata la corrente in tutta casa, ma nel quadro è tutto su</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/salvavita-scatta.html"><span>Il salvavita è scattato e non resta su</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/presa-calda.html"><span>Una presa o una spina è calda</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/quadro-elettrico.html"><span>Non capisco cosa sono le levette del quadro</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/multipresa-in-cascata.html"><span>Ho una multipresa attaccata a un’altra</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/prolunga-avvolta.html"><span>La prolunga sul rullo si scalda</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/tasto-test-salvavita.html"><span>Voglio verificare che il salvavita funzioni</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="guide/fotovoltaico.html"><span>Sto valutando il fotovoltaico</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
 <section id="temi">
   <div class="wrap">
     <div class="sez-titolo"><div><h2>Scegli un tema</h2><p class="sottotitolo">I video divisi per argomento, dal quadro elettrico al fotovoltaico.</p></div></div>
-    <div class="temi">${temi.map((t) => schedaTema(t, '')).join('\n')}</div>
+    <div class="quadro">${temi.map((t) => schedaTema(t, '')).join('\n')}</div>
   </div>
 </section>
 
@@ -158,7 +180,7 @@ const home = pagina({
 
 <section>
   <div class="wrap">
-    <div class="sez-titolo"><div><h2>Gli ultimi short</h2><p class="sottotitolo">Un minuto, un concetto. Escono ogni giorno alle 18:00 su YouTube e TikTok.</p></div><a class="btn vuoto" href="${social.youtube}/shorts" rel="noopener">Tutti gli short</a></div>
+    <div class="sez-titolo"><div><h2>Gli ultimi short</h2><p class="sottotitolo">Un minuto, un concetto, e per ognuno una scheda scritta. Escono alle 18:00 su YouTube e TikTok.</p></div><a class="btn vuoto" href="${social.youtube}/shorts" rel="noopener">Tutti gli short</a></div>
     <div class="griglia short">${short.slice(0, 6).map((v) => scheda(v, '')).join('\n')}</div>
   </div>
 </section>
@@ -216,6 +238,13 @@ const pagineGuide = guide.map((g) => {
     image: SITO + 'img/' + v.cop, author: { '@type': 'Organization', name: 'Captain Volt' }, publisher: { '@type': 'Organization', name: 'Captain Volt' },
     video: { '@type': 'VideoObject', name: v.titolo, description: g.meta, thumbnailUrl: SITO + 'img/' + v.cop, uploadDate: v.data, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: ytUrl(v) },
   })}</script>`;
+  const player = `<div class="video-wrap${g.breve ? ' verticale' : ''}">
+    <button class="lite${g.breve ? ' verticale' : ''}" data-id="${v.id}" data-titolo="${esc(v.titolo)}" aria-label="Guarda il video: ${esc(v.titolo)}">
+      <img src="../img/${v.cop}" alt="" width="${g.breve ? 360 : 640}" height="${g.breve ? 640 : 360}">
+      <span class="play"><span>${svgPlay}</span></span>
+    </button>
+    <p class="nota-video">Il video si carica da YouTube solo quando premi play.<span data-uscita="${v.data}"> Disponibile dal ${dataIt(v.data)}.</span></p>
+  </div>`;
   return [`guide/${g.id}.html`, pagina({
     r: '../',
     percorso: `guide/${g.id}.html`,
@@ -230,23 +259,41 @@ const pagineGuide = guide.map((g) => {
   <h1>${esc(g.titolo)}</h1>
   <p>${esc(g.intro)}</p>
 </div></div>
-<section><div class="wrap guida">
+<section><div class="wrap guida${g.breve ? ' breve' : ''}">
   <article>
-    <button class="lite" data-id="${v.id}" data-titolo="${esc(v.titolo)}" aria-label="Guarda il video: ${esc(v.titolo)}">
-      <img src="../img/${v.cop}" alt="" width="640" height="360">
-      <span class="play"><span>${svgPlay}</span></span>
-    </button>
-    <p class="nota-video">Il video si carica da YouTube solo quando premi play.<span data-uscita="${v.data}"> Disponibile dal ${dataIt(v.data)}.</span></p>
+    ${g.breve ? '' : player}
     ${g.corpo}
     <div class="box attenzione" style="margin-top:30px"><p><strong>Importante.</strong> ${esc(avviso)}</p></div>
+    <nav class="altre" aria-label="Altre guide"><h2>Le guide complete</h2><div class="griglia lunghi">${video.filter((x) => x.guida && x.tipo === 'lungo' && x.id !== g.video).map((x) => scheda(x, '../')).join('\n')}</div></nav>
   </article>
   <aside>
+    ${g.breve ? player : ''}
     <div class="box"><h3>In breve</h3><ul>${g.inBreve.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div class="box"><h3>Capitoli del video</h3><ol class="capitoli">${g.capitoli.map(([tm, l]) => `<li><time>${tm}</time><span>${esc(l)}</span></li>`).join('')}</ol></div>
+    ${g.capitoli ? `<div class="box"><h3>Capitoli del video</h3><ol class="capitoli">${g.capitoli.map(([tm, l]) => `<li><time>${tm}</time><span>${esc(l)}</span></li>`).join('')}</ol></div>` : ''}
     ${altri.length ? `<div class="box"><h3>Sullo stesso tema</h3><ul>${altri.map((x) => `<li><a href="${x.guida ? x.guida + '.html' : ytUrl(x)}"${x.guida ? '' : ' rel="noopener"'}>${esc(x.titolo)}</a></li>`).join('')}</ul></div>` : ''}
   </aside>
 </div></section>`,
   })];
+});
+
+// ---------- glossario ----------
+const nomeGuida = (id) => guide.find((g) => g.id === id)?.titolo || '';
+const pGloss = pagina({
+  r: '', percorso: 'glossario.html', attivo: 'glossario',
+  titolo: 'Glossario dell’impianto elettrico di casa — Captain Volt',
+  descr: 'Ampere, watt, kWh, magnetotermico, differenziale, potere di interruzione, autoconsumo: le parole dell’impianto elettrico e della bolletta spiegate semplici.',
+  jsonld: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Glossario Captain Volt', inLanguage: 'it', hasDefinedTerm: glossario.map((x) => ({ '@type': 'DefinedTerm', name: x.t, description: x.d })) })}</script>`,
+  corpo: `
+<div class="intesta"><div class="wrap">
+  <p class="briciole"><a href="index.html">Home</a></p>
+  <h1>Glossario</h1>
+  <p>Le parole che trovi sul quadro, sulle etichette e in bolletta, spiegate in una riga. Per ognuna c’è la guida dove approfondire.</p>
+</div></div>
+<section><div class="wrap">
+  <dl class="glossario">
+${glossario.map((x) => `    <div id="${x.t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}${x.guida ? ` <a href="guide/${x.guida}.html" aria-label="Approfondisci: ${esc(nomeGuida(x.guida))}">Approfondisci →</a>` : ''}</dd></div>`).join('\n')}
+  </dl>
+</div></section>`,
 });
 
 // ---------- 404, sitemap, robots ----------
@@ -255,7 +302,7 @@ const p404 = pagina({
   corpo: `<div class="intesta"><div class="wrap"><h1>Questa pagina è saltata</h1><p>Come un salvavita: niente panico. <a style="color:var(--giallo)" href="/captainvolt/">Torna alla home</a>.</p></div></div>`,
 });
 
-const tutte = [['index.html', home], ...pagineTemi, ...pagineGuide, ['404.html', p404]];
+const tutte = [['index.html', home], ['glossario.html', pGloss], ...pagineTemi, ...pagineGuide, ['404.html', p404]];
 for (const [file, html] of tutte) await fs.writeFile(new URL(file, import.meta.url), html);
 
 const oggi = new Date().toISOString().slice(0, 10);

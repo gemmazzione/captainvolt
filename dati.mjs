@@ -42,7 +42,7 @@ export const temi = [
 // tipo: 'lungo' | 'short'. cop: file in img/ oppure null (usa la miniatura di YouTube).
 export const video = [
   { id: 'nTO5Z3GvHXY', tipo: 'lungo', tema: 'salvavita-quadro', data: '2026-12-14', cop: 'L003.webp', titolo: 'Il quadro elettrico di casa: differenziale, magnetotermico e contatore', descr: 'Cosa fanno le tre protezioni, come leggere le sigle e cosa fare quando qualcosa stacca.', guida: 'quadro-elettrico' },
-  { id: 'K9XHdjrAbsk', tipo: 'short', tema: 'salvavita-quadro', data: '2026-12-08', cop: null, titolo: 'Il salvavita scatta? 4 controlli sicuri' },
+  { id: 'K9XHdjrAbsk', tipo: 'short', tema: 'salvavita-quadro', data: '2026-12-08', cop: 'S001.webp', titolo: 'Il salvavita scatta? 4 controlli sicuri' },
   { id: 'cRAajPQ8bOE', tipo: 'short', tema: 'salvavita-quadro', data: '2026-12-12', cop: 'S004.webp', titolo: 'Il tasto TEST del salvavita' },
   { id: 'AfFUcSvUvuE', tipo: 'short', tema: 'salvavita-quadro', data: '2026-12-15', cop: 'S007.webp', titolo: 'Salta la corrente ma il quadro è tutto su? È il contatore' },
   { id: '2BQDErbTcpg', tipo: 'short', tema: 'salvavita-quadro', data: '2026-12-16', cop: 'S006.webp', titolo: 'Differenziale o magnetotermico? Riconoscili dalla scritta' },
