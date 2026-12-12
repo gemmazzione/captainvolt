@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagina non trovata — Captain Volt</title>
+<meta name="description" content="Pagina non trovata.">
+<link rel="canonical" href="https://gemmazzione.github.io/captainvolt/404.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Captain Volt">
+<meta property="og:title" content="Pagina non trovata — Captain Volt">
+<meta property="og:description" content="Pagina non trovata.">
+<meta property="og:url" content="https://gemmazzione.github.io/captainvolt/404.html">
+<meta property="og:image" content="https://gemmazzione.github.io/captainvolt/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082b20">
+<link rel="icon" href="/captainvolt/img/favicon.png">
+<link rel="preload" href="/captainvolt/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/captainvolt/css/style.css">
+
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="wrap">
+    <a class="marchio" href="/captainvolt/index.html"><img src="/captainvolt/img/avatar.webp" alt="" width="42" height="42">CAPTAIN VOLT</a>
+    <nav class="menu" aria-label="Menu principale">
+      <a href="/captainvolt/index.html#temi">Temi</a>
+      <a href="/captainvolt/index.html#guide">Guide</a>
+      <a href="/captainvolt/index.html#chi">Chi siamo</a>
+      <a class="cta" href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">Iscriviti</a>
+    </nav>
+  </div>
+</header>
+<main id="contenuto">
+<div class="intesta"><div class="wrap"><h1>Questa pagina è saltata</h1><p>Come un salvavita: niente panico. <a style="color:var(--giallo)" href="/captainvolt/">Torna alla home</a>.</p></div></div>
+</main>
+<footer class="piede">
+  <div class="wrap">
+    <p class="avviso">Contenuto informativo. Gli interventi sugli impianti devono essere eseguiti da personale qualificato.</p>
+    <div class="righe">
+      <span>© 2026 Captain Volt · Spiegazioni di elettricità per la casa</span>
+      <span class="social"><a href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@captainvoltitalia" rel="noopener">TikTok</a></span>
+    </div>
+    <p style="margin:0;font-size:.8rem">Questo sito non usa cookie né statistiche. I video si caricano da YouTube solo quando premi play.</p>
+  </div>
+</footer>
+<script>
+// Nasconde l'etichetta "In uscita" quando la data è passata.
+document.querySelectorAll('[data-uscita]').forEach(function (el) {
+  if (new Date(el.dataset.uscita + 'T18:00:00') <= new Date()) el.remove();
+});
+// Video YouTube caricato solo al click (niente cookie prima).
+document.querySelectorAll('.lite').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+    f.title = b.dataset.titolo; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    var d = document.createElement('div'); d.className = 'lite'; d.appendChild(f); b.replaceWith(d);
+  }, { once: true });
+});
+</script>
+</body>
+</html>
