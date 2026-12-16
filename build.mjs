@@ -5,6 +5,7 @@ import { social, avviso, temi, video } from './dati.mjs';
 import { guide as guideLunghe } from './guide.mjs';
 import { schede } from './guide-short.mjs';
 import { glossario } from './glossario.mjs';
+import { corso, lezioni } from './accademia.mjs';
 
 // Ogni short con una scheda scritta punta alla sua pagina.
 for (const sc of schede) { const v = video.find((x) => x.id === sc.video); if (v) v.guida = sc.id; }
@@ -58,6 +59,7 @@ ${jsonld}
     <nav class="menu" aria-label="Menu principale">
       ${voce('index.html#temi', 'Temi', 'temi')}
       ${voce('index.html#guide', 'Guide', 'guide')}
+      ${voce('accademia.html', 'Accademia', 'accademia')}
       ${voce('glossario.html', 'Glossario', 'glossario')}
       ${voce('index.html#chi', 'Chi siamo', 'chi')}
       <a class="cta" href="${social.youtube}" rel="noopener">Iscriviti</a>
@@ -72,7 +74,7 @@ ${corpo}
     <p class="avviso">${esc(avviso)}</p>
     <div class="righe">
       <span>© ${new Date().getFullYear()} Captain Volt · Spiegazioni di elettricità per la casa</span>
-      <span class="social"><a href="${r}glossario.html">Glossario</a><a href="${social.youtube}" rel="noopener">YouTube</a><a href="${social.tiktok}" rel="noopener">TikTok</a></span>
+      <span class="social"><a href="${r}accademia.html">Accademia</a><a href="${r}glossario.html">Glossario</a><a href="${social.youtube}" rel="noopener">YouTube</a><a href="${social.tiktok}" rel="noopener">TikTok</a></span>
     </div>
     <p style="margin:0;font-size:.8rem">Questo sito non usa cookie né statistiche. I video si caricano da YouTube solo quando premi play.</p>
   </div>
@@ -161,6 +163,17 @@ const home = pagina({
       <li><a href="guide/tasto-test-salvavita.html"><span>Voglio verificare che il salvavita funzioni</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li><a href="guide/fotovoltaico.html"><span>Sto valutando il fotovoltaico</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
+  </div>
+</section>
+
+<section class="accademia-home" aria-labelledby="titolo-accademia">
+  <div class="wrap">
+    <div class="acc-testo">
+      <h2 id="titolo-accademia">Accademia Captain Volt</h2>
+      <p>Un corso base gratuito in ${lezioni.length} lezioni brevi: unità di misura, quadro elettrico, cosa fare quando salta la corrente, prese e multiprese, sicurezza e fotovoltaico. Ogni lezione finisce con un quiz. Niente iscrizione.</p>
+      <a class="btn yt" href="accademia.html">Inizia il corso</a>
+    </div>
+    <ol class="acc-elenco">${lezioni.map((l, i) => `<li><a href="accademia/${l.id}.html"><span class="n">${i + 1}</span><span>${esc(l.titolo)}</span></a></li>`).join('')}</ol>
   </div>
 </section>
 
@@ -296,13 +309,141 @@ ${glossario.map((x) => `    <div id="${x.t.toLowerCase().normalize('NFD').replac
 </div></section>`,
 });
 
+
+// ---------- accademia ----------
+const minutiTot = lezioni.reduce((a, l) => a + l.minuti, 0);
+const scriptAccademia = `<script>
+(function () {
+  var K = 'cv-accademia';
+  function leggi() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
+  function scrivi(o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
+  var fatte = leggi();
+  function aggiorna() {
+    var n = 0, tot = document.querySelectorAll('[data-lezione-stato]').length;
+    document.querySelectorAll('[data-lezione-stato]').forEach(function (el) {
+      var ok = !!fatte[el.dataset.lezioneStato]; if (ok) n++;
+      el.classList.toggle('fatta', ok);
+      var t = el.querySelector('.stato'); if (t) t.textContent = ok ? 'Completata' : '';
+    });
+    document.querySelectorAll('[data-progresso]').forEach(function (el) {
+      el.querySelector('.barra span').style.width = (tot ? n / tot * 100 : 0) + '%';
+      el.querySelector('.conto').textContent = n + ' di ' + tot + ' lezioni completate';
+    });
+    var fine = document.getElementById('fine-corso'); if (fine) fine.hidden = !(tot && n === tot);
+  }
+  var quiz = document.querySelector('form.quiz');
+  if (quiz) quiz.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var giuste = 0, domande = quiz.querySelectorAll('fieldset');
+    domande.forEach(function (f) {
+      var scelta = f.querySelector('input:checked'), fb = f.querySelector('.esito');
+      var ok = scelta && scelta.value === f.dataset.g;
+      if (ok) giuste++;
+      f.classList.remove('giusta', 'sbagliata'); f.classList.add(ok ? 'giusta' : 'sbagliata');
+      fb.hidden = false;
+      fb.querySelector('strong').textContent = !scelta ? 'Scegli una risposta. ' : ok ? 'Giusto. ' : 'Non proprio. ';
+    });
+    var r = quiz.querySelector('.risultato');
+    r.hidden = false;
+    if (giuste === domande.length) {
+      fatte[quiz.dataset.lezione] = true; scrivi(fatte); aggiorna();
+      r.className = 'risultato ok'; r.innerHTML = '<strong>' + giuste + ' su ' + domande.length + ': lezione completata.</strong> ' + (quiz.dataset.prossima ? 'Puoi passare alla prossima.' : 'Hai finito il corso base!');
+    } else {
+      r.className = 'risultato'; r.innerHTML = '<strong>' + giuste + ' su ' + domande.length + '.</strong> Rileggi le spiegazioni e riprova: la lezione si completa con tutte le risposte giuste.';
+    }
+    r.focus();
+  });
+  var az = document.getElementById('azzera');
+  if (az) az.addEventListener('click', function () { fatte = {}; scrivi(fatte); aggiorna(); });
+  aggiorna();
+})();
+</script>`;
+
+const elencoLezioni = (r, attuale) => `<ol class="lezioni">${lezioni.map((l, i) => `<li data-lezione-stato="${l.id}"${l.id === attuale ? ' class="attuale"' : ''}><a href="${r}accademia/${l.id}.html"${l.id === attuale ? ' aria-current="page"' : ''}><span class="n">${i + 1}</span><span class="t"><strong>${esc(l.titolo)}</strong>${attuale ? '' : `<span>${esc(l.breve)}</span>`}</span><span class="stato"></span></a></li>`).join('')}</ol>`;
+const progresso = '<div class="progresso" data-progresso><div class="barra"><span></span></div><p class="conto"></p></div>';
+
+const pAccademia = pagina({
+  r: '', percorso: 'accademia.html', attivo: 'accademia',
+  titolo: 'Accademia Captain Volt — corso gratuito sull’impianto elettrico di casa',
+  descr: 'Corso base gratuito in ' + lezioni.length + ' lezioni: volt, ampere, watt e kWh, quadro elettrico, salvavita, prese e multiprese, sicurezza e fotovoltaico. Con quiz, senza iscrizione.',
+  jsonld: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Course', name: corso.titolo, description: corso.intro, inLanguage: 'it', isAccessibleForFree: true, provider: { '@type': 'Organization', name: 'Captain Volt', sameAs: SITO }, hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT' + minutiTot + 'M' }, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', category: 'Free' } })}</script>`,
+  corpo: `
+<div class="intesta"><div class="wrap">
+  <p class="briciole"><a href="index.html">Home</a></p>
+  <h1>Accademia Captain Volt</h1>
+  <p>Impara a conoscere l’impianto di casa, gratis e al tuo ritmo. ${esc(corso.intro)}</p>
+</div></div>
+<section><div class="wrap guida accademia">
+  <article>
+    <div class="sez-titolo"><div><h2>${esc(corso.titolo)}</h2><p class="sottotitolo">${lezioni.length} lezioni · circa ${minutiTot} minuti di lettura, più i video facoltativi</p></div></div>
+    ${progresso}
+    ${elencoLezioni('', null)}
+    <div class="box fine" id="fine-corso" hidden><h3>Hai completato il corso base</h3><p>Ora sai leggere il quadro, la bolletta e i segnali di pericolo. Per approfondire, i video escono ogni giorno alle 18:00 su YouTube e TikTok.</p></div>
+    <p style="margin-top:22px"><a class="btn yt" href="accademia/${lezioni[0].id}.html">Inizia dalla lezione 1</a></p>
+  </article>
+  <aside>
+    <div class="box"><h3>Come funziona</h3><ul>
+      <li>Leggi la lezione: bastano pochi minuti.</li>
+      <li>Se vuoi, guarda i video collegati.</li>
+      <li>Rispondi al quiz: con tutte le risposte giuste la lezione è completata.</li>
+    </ul></div>
+    <div class="box"><h3>Gratis, senza iscrizione</h3><p style="margin:0;font-size:.92rem">Non serve un account. Le lezioni completate restano salvate solo nel tuo browser, su questo dispositivo: non le inviamo a nessuno. <button type="button" class="link" id="azzera">Azzera i progressi</button></p></div>
+    <div class="box attenzione"><p><strong>Da sapere.</strong> Il corso serve a capire, non ad abilitare: non sostituisce una formazione professionale e non ti autorizza a lavorare sugli impianti. ${esc(avviso)}</p></div>
+  </aside>
+</div></section>
+${scriptAccademia}`,
+});
+
+const pagineLezioni = lezioni.map((l, i) => {
+  const prima = lezioni[i - 1], dopo = lezioni[i + 1];
+  const appr = l.approfondisci.map((id) => guide.find((g) => g.id === id)).filter(Boolean);
+  const quiz = `<form class="quiz" data-lezione="${l.id}"${dopo ? ' data-prossima="1"' : ''} novalidate>
+    <h2>Verifica: ${l.quiz.length} domande</h2>
+${l.quiz.map((q, k) => `    <fieldset data-g="${q.g}">
+      <legend><span class="n">${k + 1}</span>${esc(q.d)}</legend>
+${q.o.map((o, j) => `      <label><input type="radio" name="q${k}" value="${j}"> <span>${esc(o)}</span></label>`).join('\n')}
+      <p class="esito" hidden><strong></strong>${esc(q.s)}</p>
+    </fieldset>`).join('\n')}
+    <button class="btn yt" type="submit">Controlla le risposte</button>
+    <p class="risultato" tabindex="-1" role="status" hidden></p>
+  </form>`;
+  return [`accademia/${l.id}.html`, pagina({
+    r: '../', percorso: `accademia/${l.id}.html`, attivo: 'accademia',
+    titolo: `Lezione ${i + 1}: ${l.titolo} — Accademia Captain Volt`,
+    descr: `Lezione ${i + 1} del corso gratuito Captain Volt. ${l.breve}`,
+    corpo: `
+<div class="intesta"><div class="wrap">
+  <p class="briciole"><a href="../index.html">Home</a> / <a href="../accademia.html">Accademia</a></p>
+  <h1>${esc(l.titolo)}</h1>
+  <p>Lezione ${i + 1} di ${lezioni.length} · circa ${l.minuti} minuti · ${esc(l.breve)}</p>
+</div></div>
+<section><div class="wrap guida accademia">
+  <article>
+    <div class="box obiettivi"><h3>In questa lezione</h3><ul>${l.obiettivi.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div>
+    ${l.corpo}
+    ${appr.length ? `<div class="box" style="margin-top:26px"><h3>Approfondisci con i video</h3><ul>${appr.map((g) => `<li><a href="../guide/${g.id}.html">${esc(g.titolo)}</a></li>`).join('')}</ul></div>` : ''}
+    ${quiz}
+    <nav class="sfoglia" aria-label="Lezioni">
+      ${prima ? `<a href="${prima.id}.html"><span>← Lezione ${i}</span>${esc(prima.titolo)}</a>` : '<a href="../accademia.html"><span>←</span>Tutte le lezioni</a>'}
+      ${dopo ? `<a class="dopo" href="${dopo.id}.html"><span>Lezione ${i + 2} →</span>${esc(dopo.titolo)}</a>` : '<a class="dopo" href="../accademia.html"><span>Fine →</span>Torna all’Accademia</a>'}
+    </nav>
+  </article>
+  <aside>
+    <div class="box"><h3>Il corso</h3>${progresso}${elencoLezioni('../', l.id)}</div>
+    <div class="box attenzione"><p><strong>Importante.</strong> ${esc(avviso)}</p></div>
+  </aside>
+</div></section>
+${scriptAccademia}`,
+  })];
+});
+
 // ---------- 404, sitemap, robots ----------
 const p404 = pagina({
   r: '/captainvolt/', percorso: '404.html', titolo: 'Pagina non trovata — Captain Volt', descr: 'Pagina non trovata.',
   corpo: `<div class="intesta"><div class="wrap"><h1>Questa pagina è saltata</h1><p>Come un salvavita: niente panico. <a style="color:var(--giallo)" href="/captainvolt/">Torna alla home</a>.</p></div></div>`,
 });
 
-const tutte = [['index.html', home], ['glossario.html', pGloss], ...pagineTemi, ...pagineGuide, ['404.html', p404]];
+const tutte = [['index.html', home], ['accademia.html', pAccademia], ...pagineLezioni, ['glossario.html', pGloss], ...pagineTemi, ...pagineGuide, ['404.html', p404]];
 for (const [file, html] of tutte) await fs.writeFile(new URL(file, import.meta.url), html);
 
 const oggi = new Date().toISOString().slice(0, 10);

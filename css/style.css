@@ -227,4 +227,79 @@ html { scrollbar-color: var(--verde) var(--avorio-2); accent-color: var(--aranci
 }
 @media (max-width: 520px) {
   .menu a[href$="#chi"] { display: none; }
+  .menu { gap: 0; flex-wrap: nowrap; }
+  .menu a { padding: 7px 8px; font-size: .82rem; }
+}
+
+/* accademia */
+.accademia-home { background: var(--verde-scuro); color: var(--avorio); }
+.accademia-home .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+.accademia-home h2 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; margin: 0 0 12px; }
+.accademia-home p { color: #e8e2c9; margin: 0 0 22px; max-width: 32em; }
+.acc-elenco { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.acc-elenco a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: var(--verde); color: var(--avorio); text-decoration: none; font-weight: 700; transition: background .15s ease; }
+.acc-elenco a:hover { background: #17513b; color: #fff; }
+.acc-elenco .n, .lezioni .n { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--arancio); color: var(--verde-notte); font-weight: 900; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+
+.progresso { margin: 0 0 18px; }
+.progresso .barra { height: 10px; border-radius: 999px; background: var(--avorio-2); overflow: hidden; }
+.progresso .barra span { display: block; height: 100%; width: 0; background: #2fbf71; border-radius: inherit; transition: width .4s ease; }
+.progresso .conto { margin: 6px 0 0 !important; font-size: .85rem; font-weight: 700; color: var(--muto); }
+
+.lezioni { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: 10px; }
+.lezioni li { margin: 0 !important; }
+.lezioni a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 2px solid var(--avorio-2); border-radius: 16px; color: var(--testo); text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+.lezioni a:hover { border-color: var(--arancio); color: var(--testo); transform: translateY(-1px); }
+.lezioni .t { flex: 1; display: grid; gap: 2px; }
+.lezioni .t span { font-size: .9rem; color: var(--muto); }
+.lezioni .stato { font-size: .78rem; font-weight: 900; color: #1d7a49; white-space: nowrap; }
+.lezioni li.fatta .n { background: #2fbf71; color: #fff; }
+.lezioni li.fatta .n::after { content: "✓"; }
+.lezioni li.fatta .n { font-size: 0; }
+.lezioni li.fatta .n::after { font-size: 1rem; }
+.box .lezioni { gap: 6px; }
+.box .lezioni a { padding: 8px 10px; border-radius: 12px; gap: 10px; font-size: .88rem; }
+.box .lezioni .n { width: 28px; height: 28px; border-radius: 8px; font-size: .85rem; }
+.box .lezioni .stato { display: none; }
+.lezioni li.attuale a { border-color: var(--verde); background: #eef5ef; }
+.box .progresso .conto { font-size: .8rem; }
+
+.formula { font-weight: 900; font-size: 1.2rem; background: var(--verde); color: #fff; border-radius: 14px; padding: 14px 18px; margin: 0 0 14px; display: inline-block; font-variant-numeric: tabular-nums; }
+.box.obiettivi { margin-top: 30px; }
+.box.fine { background: #e9f7ef; border-color: #2fbf71; margin-top: 18px; }
+.box.fine p { margin: 0; font-size: .95rem; }
+button.link { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--verde); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+button.link:hover { color: var(--arancio); }
+
+.quiz { margin-top: 40px; background: #fff; border: 2px solid var(--avorio-2); border-radius: 22px; padding: 24px; }
+.quiz h2 { margin: 0 0 16px !important; }
+.quiz fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+.quiz legend { font-weight: 900; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; padding: 0; }
+.quiz legend .n { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--verde); color: var(--avorio); display: grid; place-items: center; font-size: .85rem; }
+.quiz label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; margin: 0 0 6px 38px; border: 2px solid var(--avorio-2); border-radius: 12px; cursor: pointer; font-size: .98rem; }
+.quiz label:hover { border-color: var(--verde); }
+.quiz label:has(input:checked) { border-color: var(--verde); background: #eef5ef; }
+.quiz input { accent-color: var(--verde); margin-top: 5px; flex: none; }
+.quiz .esito { margin: 8px 0 0 38px !important; padding: 10px 14px; border-radius: 12px; font-size: .92rem; }
+.quiz fieldset.giusta .esito { background: #e9f7ef; color: #14532d; }
+.quiz fieldset.sbagliata .esito { background: #fff4e6; color: #7a3300; }
+.quiz fieldset.giusta label:has(input:checked) { border-color: #2fbf71; }
+.quiz fieldset.sbagliata label:has(input:checked) { border-color: var(--arancio); background: #fff4e6; }
+.quiz .btn { border: 0; cursor: pointer; font-family: inherit; font-size: 1rem; }
+.quiz .risultato { margin: 16px 0 0 !important; padding: 12px 16px; border-radius: 12px; background: #fff4e6; }
+.quiz .risultato.ok { background: #e9f7ef; }
+.quiz .risultato:focus { outline: none; }
+
+.sfoglia { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+.sfoglia a { display: grid; gap: 2px; padding: 14px 18px; border: 2px solid var(--avorio-2); background: #fff; border-radius: 16px; text-decoration: none; color: var(--testo); font-weight: 700; font-size: .95rem; }
+.sfoglia a span { font-size: .8rem; color: var(--muto); font-weight: 900; }
+.sfoglia a:hover { border-color: var(--arancio); color: var(--testo); }
+.sfoglia a.dopo { text-align: right; }
+
+@media (max-width: 860px) {
+  .accademia-home .wrap { grid-template-columns: 1fr; gap: 26px; }
+  .quiz { padding: 18px; }
+  .quiz label, .quiz .esito { margin-left: 0 !important; }
+  .sfoglia { grid-template-columns: 1fr; }
+  .sfoglia a.dopo { text-align: left; }
 }
