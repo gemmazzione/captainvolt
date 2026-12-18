@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come funziona il CCI di un impianto fotovoltaico da 1 MW — Captain Volt</title>
+<meta name="description" content="Il Controllore Centrale di Impianto (CCI) spiegato da un lavoro reale: misura al punto di consegna, comando agli inverter, potenza attiva e reattiva, ponte radio tra due cabine e prove di messa in servizio.">
+<link rel="canonical" href="https://gemmazzione.github.io/captainvolt/guide/cci-impianto-fotovoltaico.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Captain Volt">
+<meta property="og:title" content="Come funziona il CCI di un impianto fotovoltaico da 1 MW — Captain Volt">
+<meta property="og:description" content="Il Controllore Centrale di Impianto (CCI) spiegato da un lavoro reale: misura al punto di consegna, comando agli inverter, potenza attiva e reattiva, ponte radio tra due cabine e prove di messa in servizio.">
+<meta property="og:url" content="https://gemmazzione.github.io/captainvolt/guide/cci-impianto-fotovoltaico.html">
+<meta property="og:image" content="https://gemmazzione.github.io/captainvolt/img/L005.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082b20">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preload" href="../fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Come funziona il CCI di un impianto fotovoltaico da 1 MW","description":"Il Controllore Centrale di Impianto (CCI) spiegato da un lavoro reale: misura al punto di consegna, comando agli inverter, potenza attiva e reattiva, ponte radio tra due cabine e prove di messa in servizio.","inLanguage":"it","image":"https://gemmazzione.github.io/captainvolt/img/L005.webp","author":{"@type":"Organization","name":"Captain Volt"},"publisher":{"@type":"Organization","name":"Captain Volt"},"video":{"@type":"VideoObject","name":"Come funziona il CCI di un impianto fotovoltaico da 1 MW","description":"Il Controllore Centrale di Impianto (CCI) spiegato da un lavoro reale: misura al punto di consegna, comando agli inverter, potenza attiva e reattiva, ponte radio tra due cabine e prove di messa in servizio.","thumbnailUrl":"https://gemmazzione.github.io/captainvolt/img/L005.webp","uploadDate":"2026-12-19","embedUrl":"https://www.youtube-nocookie.com/embed/VQho0Rcf6Xs","contentUrl":"https://www.youtube.com/watch?v=VQho0Rcf6Xs"}}</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="wrap">
+    <a class="marchio" href="../index.html"><img src="../img/avatar.webp" alt="" width="42" height="42"><span>CAPTAIN VOLT</span></a>
+    <nav class="menu" aria-label="Menu principale">
+      <a href="../index.html#temi">Temi</a>
+      <a href="../index.html#guide" aria-current="page">Guide</a>
+      <a href="../accademia.html">Accademia</a>
+      <a href="../glossario.html">Glossario</a>
+      <a href="../index.html#chi">Chi siamo</a>
+      <a class="cta" href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">Iscriviti</a>
+    </nav>
+  </div>
+</header>
+<main id="contenuto">
+
+<div class="intesta"><div class="wrap">
+  <p class="briciole"><a href="../index.html">Home</a> / <a href="../temi/fotovoltaico.html">Fotovoltaico spiegato semplice</a></p>
+  <h1>Come funziona il CCI di un impianto fotovoltaico da 1 MW</h1>
+  <p>In questo video racconto un lavoro che ho eseguito su un impianto fotovoltaico esistente da 1 MW con connessione in media tensione: montaggio, cablaggio, configurazione e messa in servizio del Controllore Centrale di Impianto, chiamato CCI. Non ho progettato l’impianto: ho realizzato e verificato sul campo la parte necessaria per metterlo in funzione.</p>
+</div></div>
+<section><div class="wrap guida">
+  <article>
+    <div class="video-wrap">
+    <button class="lite" data-id="VQho0Rcf6Xs" data-titolo="Come funziona il CCI di un impianto fotovoltaico da 1 MW" aria-label="Guarda il video: Come funziona il CCI di un impianto fotovoltaico da 1 MW">
+      <img src="../img/L005.webp" alt="" width="640" height="360">
+      <span class="play"><span><svg viewBox="0 0 24 24" fill="#021d16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></span>
+    </button>
+    <p class="nota-video">Il video si carica da YouTube solo quando premi play.<span data-uscita="2026-12-19"> Disponibile dal 19 dicembre.</span></p>
+  </div>
+    
+<p class="nota">Questa pagina racconta un lavoro, non è una guida per intervenire: queste attività vengono svolte da personale qualificato, con la documentazione e le procedure dell’impianto. Le foto del video sono reali e sono state oscurate.</p>
+
+<h2>Che cosa fa il CCI</h2>
+<p>Il CCI è il punto che raccoglie le informazioni principali dell’impianto e coordina i dispositivi che devono reagire. Non produce energia e non sostituisce gli inverter. Lavora ad anello chiuso: <strong>misura, decisione, comando e nuova misura</strong>.</p>
+
+<h2>Energia e dati, due percorsi diversi</h2>
+<p>Il campo fotovoltaico produce in corrente continua, gli inverter la convertono in alternata; dal lato in bassa tensione l’energia passa al trasformatore della cabina e poi alla rete in media tensione.</p>
+<p>I dati fanno un’altra strada. Solo una delle due cabine aveva la connessione di rete, e il CCI si trovava nell’altra, a circa 300 metri. Per portarla fino al CCI ho installato due antenne point-to-point: un ponte radio che trasporta i pacchetti della rete, senza comandare l’impianto.</p>
+
+<h2>Perché serve la misura reale</h2>
+<p>Il controllore deve sapere cosa passa davvero tra impianto e rete. La somma teorica delle potenze degli inverter non basta: ci possono essere autoconsumi, perdite e differenze tra un dispositivo e l’altro. Se la misura è errata, ritardata o associata al verso sbagliato, anche un comando corretto produce un risultato sbagliato.</p>
+
+<h2>Un esempio con numeri dimostrativi</h2>
+<p>Al punto di consegna si misurano 800 kW e il limite richiesto è 750 kW: il CCI rileva uno scostamento di 50 kW. Non toglie 50 kW a un singolo inverter: calcola un nuovo riferimento complessivo, lo distribuisce ai dispositivi disponibili secondo la logica configurata, poi rilegge la misura e corregge ancora se serve.</p>
+
+<h2>Potenza attiva e reattiva</h2>
+<p>La potenza attiva è l’energia utile prodotta nell’unità di tempo. Il riferimento può arrivare come limite, come valore impostato localmente o come comando dall’interfaccia prevista, e la risposta non è istantanea: contano i tempi di comunicazione, di reazione e la disponibilità reale del campo. Il controllore gestisce anche la potenza reattiva o il cos φ, secondo la modalità richiesta: sono grandezze diverse e non vanno confuse.</p>
+
+<h2>Cosa ho verificato</h2>
+<ul>
+  <li>Prima di alimentare: continuità dei collegamenti previsti, identificazione dei cavi, alimentazioni ausiliarie e collegamenti di rete.</li>
+  <li>Per ogni funzione: prima il dato in ingresso, poi il comando elaborato, infine il risultato reale. Così un problema di misura o di collegamento non viene attribuito al CCI.</li>
+  <li>Nelle prove di messa in servizio, eseguite insieme a una società terza: riferimenti diversi applicati, risposte degli inverter confrontate con le misure al punto di consegna, stati, allarmi e comunicazioni.</li>
+</ul>
+<p>L’obiettivo non era vedere il sistema acceso, ma dimostrare che l’intera catena, dalla misura al comando e dal comando al riscontro, funzionasse in modo coerente. La messa in servizio si è conclusa positivamente.</p>
+    <div class="box attenzione" style="margin-top:30px"><p><strong>Importante.</strong> Contenuto informativo. Gli interventi sugli impianti devono essere eseguiti da personale qualificato.</p></div>
+    <nav class="altre" aria-label="Altre guide"><h2>Le guide complete</h2><div class="griglia lunghi"><a class="video" href="../guide/quadro-elettrico.html">
+  <div class="cop"><img src="../img/L003.webp" alt="" loading="lazy" width="640" height="360"></div>
+  <div class="corpo"><span class="etichetta presto" data-uscita="2026-12-14">In uscita il 14 dicembre</span><h3>Il quadro elettrico di casa: differenziale, magnetotermico e contatore</h3><p>Cosa fanno le tre protezioni, come leggere le sigle e cosa fare quando qualcosa stacca.</p><p class="leggi">Leggi la guida →</p></div>
+</a>
+<a class="video" href="../guide/presa-calda.html">
+  <div class="cop"><img src="../img/L001.webp" alt="" loading="lazy" width="640" height="360"></div>
+  <div class="corpo"><span class="etichetta presto" data-uscita="2026-12-10">In uscita il 10 dicembre</span><h3>Presa calda: cause, controlli sicuri e quando chiamare un elettricista</h3><p>Sovraccarico, cattivo contatto, spine non compatibili: i segnali da non ignorare.</p><p class="leggi">Leggi la guida →</p></div>
+</a>
+<a class="video" href="../guide/fotovoltaico.html">
+  <div class="cop"><img src="../img/L002.webp" alt="" loading="lazy" width="640" height="360"></div>
+  <div class="corpo"><span class="etichetta presto" data-uscita="2026-12-12">In uscita il 12 dicembre</span><h3>Fotovoltaico nel 2026: quanto si risparmia e in quanti anni rientra la spesa</h3><p>Un esempio completo su un impianto domestico, dall’autoconsumo alla batteria.</p><p class="leggi">Leggi la guida →</p></div>
+</a></div></nav>
+  </article>
+  <aside>
+    
+    <div class="box"><h3>In breve</h3><ul><li>Il CCI misura, confronta il valore reale con il comando richiesto, invia i riferimenti agli inverter e controlla il risultato.</li><li>Il riferimento giusto è la misura al punto di consegna, non la somma teorica degli inverter.</li><li>Energia e dati seguono percorsi diversi: qui i dati viaggiano su un ponte radio di circa 300 metri.</li><li>Un indicatore di comunicazione verde non basta: va verificata l’intera catena misura, comando, riscontro.</li></ul></div>
+    <div class="box"><h3>Capitoli del video</h3><ol class="capitoli"><li><time>0:00</time><span>Il lavoro eseguito</span></li><li><time>0:37</time><span>Che cosa fa il CCI</span></li><li><time>1:03</time><span>Percorso dell’energia</span></li><li><time>1:32</time><span>Collegamento point-to-point su 300 metri</span></li><li><time>2:07</time><span>Schema completo</span></li><li><time>2:41</time><span>Misura al punto di consegna</span></li><li><time>3:14</time><span>Esempio di regolazione</span></li><li><time>3:45</time><span>Potenza attiva</span></li><li><time>4:14</time><span>Potenza reattiva e cosφ</span></li><li><time>4:46</time><span>Comunicazione con gli inverter</span></li><li><time>5:50</time><span>Le antenne utilizzate</span></li><li><time>6:22</time><span>Cabina del CCI e cabina con connessione</span></li><li><time>6:56</time><span>Perdita di comunicazione</span></li><li><time>7:24</time><span>Montaggio e cablaggio</span></li><li><time>7:55</time><span>Configurazione</span></li><li><time>8:25</time><span>Prove di messa in servizio</span></li><li><time>8:55</time><span>Riepilogo</span></li></ol></div>
+    <div class="box"><h3>Sullo stesso tema</h3><ul><li><a href="fotovoltaico.html">Fotovoltaico nel 2026: quanto si risparmia e in quanti anni rientra la spesa</a></li></ul></div>
+  </aside>
+</div></section>
+</main>
+<footer class="piede">
+  <div class="wrap">
+    <p class="avviso">Contenuto informativo. Gli interventi sugli impianti devono essere eseguiti da personale qualificato.</p>
+    <div class="righe">
+      <span>© 2026 Captain Volt · Spiegazioni di elettricità per la casa</span>
+      <span class="social"><a href="../accademia.html">Accademia</a><a href="../glossario.html">Glossario</a><a href="https://www.youtube.com/@CaptainVoltItalia" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@captainvoltitalia" rel="noopener">TikTok</a></span>
+    </div>
+    <p style="margin:0;font-size:.8rem">Questo sito non usa cookie né statistiche. I video si caricano da YouTube solo quando premi play.</p>
+  </div>
+</footer>
+<script>
+// Nasconde l'etichetta "In uscita" quando la data è passata.
+document.querySelectorAll('[data-uscita]').forEach(function (el) {
+  if (new Date(el.dataset.uscita + 'T18:00:00') <= new Date()) el.remove();
+});
+// Video YouTube caricato solo al click (niente cookie prima).
+document.querySelectorAll('.lite').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+    f.title = b.dataset.titolo; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    var d = document.createElement('div'); d.className = b.className; d.appendChild(f); b.replaceWith(d);
+  }, { once: true });
+});
+</script>
+</body>
+</html>

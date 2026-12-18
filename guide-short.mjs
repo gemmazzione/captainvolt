@@ -189,4 +189,91 @@ export const schede = [
   <li>Se il cavo è deformato, appiccicoso o senti odore di bruciato, scollega l’apparecchio e non usare più quella prolunga.</li>
 </ul>`,
   },
+  {
+    id: 'watt-e-kwh',
+    video: '-B0jJWmD-Lw',
+    tema: 'consumi-bolletta',
+    titolo: 'Watt e kWh: la differenza in un minuto',
+    meta: 'Watt o chilowattora? I watt sono la potenza, i kWh l’energia consumata nel tempo. L’esempio del phon da 2000 W e della lampadina LED da 10 W.',
+    intro: 'Il phon dice 2000 watt, la bolletta parla di chilowattora. Sono due cose diverse: ecco come distinguerle.',
+    inBreve: [
+      'I watt (W) sono la potenza: quanta energia usa un apparecchio in ogni momento.',
+      'I chilowattora (kWh) sono l’energia consumata nel tempo: watt × ore ÷ 1000.',
+      'In bolletta paghi i kWh, non i watt.',
+    ],
+    corpo: `
+<h2>Watt: la potenza</h2>
+<p>I watt dicono quanta energia usa un apparecchio in ogni momento. Un phon può assorbire 2000 W alla potenza massima, una lampadina LED 10 W.</p>
+
+<h2>Chilowattora: l’energia nel tempo</h2>
+<p>Per passare ai chilowattora si moltiplicano i watt per le ore di funzionamento e si divide per mille.</p>
+<ul>
+  <li>Phon da 2000 W acceso mezz’ora al massimo: 2000 × 0,5 ÷ 1000 = <strong>1 kWh</strong>.</li>
+  <li>Lampadina da 10 W: per arrivare allo stesso kWh deve restare accesa <strong>100 ore</strong>.</li>
+</ul>
+
+<h2>In bolletta</h2>
+<p>La bolletta conta i kWh consumati, non i watt. La potenza la trovi sull’etichetta dell’apparecchio: con le ore di utilizzo puoi stimare quanta energia consuma.</p>`,
+  },
+  {
+    id: 'caricabatterie-caldo',
+    video: 'woZiwKBwBl0',
+    tema: 'prese-spine-multiprese',
+    titolo: 'Caricabatterie che scalda: quando è normale e quando no',
+    meta: 'Il caricabatterie del telefono si scalda? Tiepido è normale. I segnali per cui va sostituito: troppo caldo, odore di bruciato, plastica deformata, caldo a vuoto, cavo rovinato.',
+    intro: 'Durante la ricarica una parte dell’energia diventa calore: un caricatore tiepido, soprattutto con la ricarica rapida, è normale. Ma ci sono segnali che dicono che va sostituito.',
+    inBreve: [
+      'Tiepido è normale, anche di più con la ricarica rapida.',
+      'Troppo caldo da tenere in mano, odore di bruciato, plastica deformata o caldo a vuoto: va sostituito.',
+      'Un cavo schiacciato o spellato non si ripara con il nastro adesivo.',
+    ],
+    corpo: `
+<h2>Quando non è normale</h2>
+<ul>
+  <li>È così caldo da non riuscire a tenerlo in mano.</li>
+  <li>Senti odore di plastica bruciata.</li>
+  <li>La plastica è deformata o annerita.</li>
+  <li>Si scalda anche senza niente collegato.</li>
+</ul>
+
+<h2>Guarda anche il cavo</h2>
+<p>Controlla il cavo vicino alla spina e al connettore. Se è schiacciato, spellato o si vedono i fili, non usarlo: il nastro adesivo non lo ripara.</p>
+
+<h2>Cosa fare</h2>
+<p>Stacca il caricatore dalla presa, se puoi farlo senza toccare parti danneggiate, e sostituiscilo. Non aprirlo per ripararlo.</p>
+
+<h2>Per prevenire</h2>
+<ul>
+  <li>Lascialo all’aria, non sotto il cuscino o le coperte.</li>
+  <li>Usa caricatori adatti al tuo dispositivo, comprati da venditori affidabili: diffida di quelli senza marca a prezzi bassissimi.</li>
+  <li>Se a scaldarsi è la presa a muro, il problema può essere lì: leggi la guida sulla <a href="presa-calda.html">presa calda</a>.</li>
+</ul>`,
+  },
+  {
+    id: 'schuko-adattatori',
+    video: 'ZDd-L08waKA',
+    tema: 'prese-spine-multiprese',
+    titolo: 'Spina Schuko nella presa italiana: errori da non fare',
+    meta: 'Spina tedesca (Schuko) nella presa italiana: perché non va forzata, quando un adattatore va bene e quale presa chiedere per lavatrice, forno o stufetta.',
+    intro: 'Spina tedesca nella presa italiana: forzarla è uno degli errori da non fare. Ecco perché, e quando un adattatore va bene.',
+    inBreve: [
+      'Forzata o infilata a metà, la Schuko fa un contatto precario e la terra non è collegata.',
+      'Un adattatore va bene solo se è di qualità, collega la terra e rispetti la corrente massima scritta sopra.',
+      'Mai adattatori uno sull’altro.',
+    ],
+    corpo: `
+<h2>Perché non entra</h2>
+<p>La spina Schuko ha due spinotti tondi e la terra sui lati. Nella presa italiana a tre fori allineati non entra bene: forzata o infilata a metà, il contatto è precario e la terra non è collegata.</p>
+
+<h2>L’adattatore, solo così</h2>
+<ul>
+  <li>Di qualità.</li>
+  <li>Collega anche la terra.</li>
+  <li>Rispetta la corrente massima scritta sull’adattatore.</li>
+  <li>Mai adattatori uno sull’altro.</li>
+</ul>
+
+<h2>La soluzione</h2>
+<p>Per lavatrice, forno o stufetta è meglio una presa che accetti la Schuko, installata da un elettricista.</p>`,
+  },
 ];

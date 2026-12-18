@@ -51,6 +51,11 @@ export const video = [
   { id: 'jo4CGMJnCNE', tipo: 'short', tema: 'prese-spine-multiprese', data: '2026-12-17', cop: 'S008.webp', titolo: 'Multipresa su multipresa: perché evitarla' },
   { id: '9qeERVbfEW0', tipo: 'short', tema: 'prese-spine-multiprese', data: '2026-12-18', cop: 'S009.webp', titolo: 'Cercafase: cosa può dirti e cosa no' },
   { id: 'CEbz5LnHGR0', tipo: 'short', tema: 'prese-spine-multiprese', data: '2026-12-19', cop: 'S010.webp', titolo: 'Prolunga avvolta sul rullo: perché scalda' },
+  { id: 'woZiwKBwBl0', tipo: 'short', tema: 'prese-spine-multiprese', data: '2026-12-25', cop: 'S014.webp', titolo: 'Caricabatterie che scalda: quando è normale e quando no' },
+  { id: 'ZDd-L08waKA', tipo: 'short', tema: 'prese-spine-multiprese', data: '2026-12-26', cop: 'S015.webp', titolo: 'Spina Schuko nella presa italiana: errori da non fare' },
+
+  { id: '-B0jJWmD-Lw', tipo: 'short', tema: 'consumi-bolletta', data: '2026-12-24', cop: 'S013.webp', titolo: 'Watt e kWh: la differenza in un minuto' },
 
   { id: 'Xf05-NUPl-U', tipo: 'lungo', tema: 'fotovoltaico', data: '2026-12-12', cop: 'L002.webp', titolo: 'Fotovoltaico nel 2026: quanto si risparmia e in quanti anni rientra la spesa', descr: 'Un esempio completo su un impianto domestico, dall’autoconsumo alla batteria.', guida: 'fotovoltaico' },
+  { id: 'VQho0Rcf6Xs', tipo: 'lungo', tema: 'fotovoltaico', data: '2026-12-19', cop: 'L005.webp', titolo: 'Come funziona il CCI di un impianto fotovoltaico da 1 MW', descr: 'Un lavoro reale: misura, comando agli inverter, ponte radio e prove di messa in servizio.', guida: 'cci-impianto-fotovoltaico' },
 ];

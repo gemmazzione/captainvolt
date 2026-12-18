@@ -172,4 +172,50 @@ export const guide = [
   <li>Il calcolo del rientro con i tuoi consumi reali, non con valori medi.</li>
 </ul>`,
   },
+  {
+    id: 'cci-impianto-fotovoltaico',
+    video: 'VQho0Rcf6Xs',
+    tema: 'fotovoltaico',
+    titolo: 'Come funziona il CCI di un impianto fotovoltaico da 1 MW',
+    meta: 'Il Controllore Centrale di Impianto (CCI) spiegato da un lavoro reale: misura al punto di consegna, comando agli inverter, potenza attiva e reattiva, ponte radio tra due cabine e prove di messa in servizio.',
+    intro: 'In questo video racconto un lavoro che ho eseguito su un impianto fotovoltaico esistente da 1 MW con connessione in media tensione: montaggio, cablaggio, configurazione e messa in servizio del Controllore Centrale di Impianto, chiamato CCI. Non ho progettato l’impianto: ho realizzato e verificato sul campo la parte necessaria per metterlo in funzione.',
+    inBreve: [
+      'Il CCI misura, confronta il valore reale con il comando richiesto, invia i riferimenti agli inverter e controlla il risultato.',
+      'Il riferimento giusto è la misura al punto di consegna, non la somma teorica degli inverter.',
+      'Energia e dati seguono percorsi diversi: qui i dati viaggiano su un ponte radio di circa 300 metri.',
+      'Un indicatore di comunicazione verde non basta: va verificata l’intera catena misura, comando, riscontro.',
+    ],
+    capitoli: [
+      ['0:00', 'Il lavoro eseguito'], ['0:37', 'Che cosa fa il CCI'], ['1:03', 'Percorso dell’energia'], ['1:32', 'Collegamento point-to-point su 300 metri'],
+      ['2:07', 'Schema completo'], ['2:41', 'Misura al punto di consegna'], ['3:14', 'Esempio di regolazione'], ['3:45', 'Potenza attiva'],
+      ['4:14', 'Potenza reattiva e cosφ'], ['4:46', 'Comunicazione con gli inverter'], ['5:50', 'Le antenne utilizzate'], ['6:22', 'Cabina del CCI e cabina con connessione'],
+      ['6:56', 'Perdita di comunicazione'], ['7:24', 'Montaggio e cablaggio'], ['7:55', 'Configurazione'], ['8:25', 'Prove di messa in servizio'], ['8:55', 'Riepilogo'],
+    ],
+    corpo: `
+<p class="nota">Questa pagina racconta un lavoro, non è una guida per intervenire: queste attività vengono svolte da personale qualificato, con la documentazione e le procedure dell’impianto. Le foto del video sono reali e sono state oscurate.</p>
+
+<h2>Che cosa fa il CCI</h2>
+<p>Il CCI è il punto che raccoglie le informazioni principali dell’impianto e coordina i dispositivi che devono reagire. Non produce energia e non sostituisce gli inverter. Lavora ad anello chiuso: <strong>misura, decisione, comando e nuova misura</strong>.</p>
+
+<h2>Energia e dati, due percorsi diversi</h2>
+<p>Il campo fotovoltaico produce in corrente continua, gli inverter la convertono in alternata; dal lato in bassa tensione l’energia passa al trasformatore della cabina e poi alla rete in media tensione.</p>
+<p>I dati fanno un’altra strada. Solo una delle due cabine aveva la connessione di rete, e il CCI si trovava nell’altra, a circa 300 metri. Per portarla fino al CCI ho installato due antenne point-to-point: un ponte radio che trasporta i pacchetti della rete, senza comandare l’impianto.</p>
+
+<h2>Perché serve la misura reale</h2>
+<p>Il controllore deve sapere cosa passa davvero tra impianto e rete. La somma teorica delle potenze degli inverter non basta: ci possono essere autoconsumi, perdite e differenze tra un dispositivo e l’altro. Se la misura è errata, ritardata o associata al verso sbagliato, anche un comando corretto produce un risultato sbagliato.</p>
+
+<h2>Un esempio con numeri dimostrativi</h2>
+<p>Al punto di consegna si misurano 800 kW e il limite richiesto è 750 kW: il CCI rileva uno scostamento di 50 kW. Non toglie 50 kW a un singolo inverter: calcola un nuovo riferimento complessivo, lo distribuisce ai dispositivi disponibili secondo la logica configurata, poi rilegge la misura e corregge ancora se serve.</p>
+
+<h2>Potenza attiva e reattiva</h2>
+<p>La potenza attiva è l’energia utile prodotta nell’unità di tempo. Il riferimento può arrivare come limite, come valore impostato localmente o come comando dall’interfaccia prevista, e la risposta non è istantanea: contano i tempi di comunicazione, di reazione e la disponibilità reale del campo. Il controllore gestisce anche la potenza reattiva o il cos φ, secondo la modalità richiesta: sono grandezze diverse e non vanno confuse.</p>
+
+<h2>Cosa ho verificato</h2>
+<ul>
+  <li>Prima di alimentare: continuità dei collegamenti previsti, identificazione dei cavi, alimentazioni ausiliarie e collegamenti di rete.</li>
+  <li>Per ogni funzione: prima il dato in ingresso, poi il comando elaborato, infine il risultato reale. Così un problema di misura o di collegamento non viene attribuito al CCI.</li>
+  <li>Nelle prove di messa in servizio, eseguite insieme a una società terza: riferimenti diversi applicati, risposte degli inverter confrontate con le misure al punto di consegna, stati, allarmi e comunicazioni.</li>
+</ul>
+<p>L’obiettivo non era vedere il sistema acceso, ma dimostrare che l’intera catena, dalla misura al comando e dal comando al riscontro, funzionasse in modo coerente. La messa in servizio si è conclusa positivamente.</p>`,
+  },
 ];

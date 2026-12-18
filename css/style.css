@@ -303,3 +303,4 @@ button.link:hover { color: var(--arancio); }
   .sfoglia { grid-template-columns: 1fr; }
   .sfoglia a.dopo { text-align: left; }
 }
+.guida .nota { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid var(--arancio, #ff6a00); background: rgba(255,106,0,.08); border-radius: 8px; font-size: .95rem; }
