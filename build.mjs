@@ -6,6 +6,7 @@ import { guide as guideLunghe } from './guide.mjs';
 import { schede } from './guide-short.mjs';
 import { glossario } from './glossario.mjs';
 import { corso, lezioni } from './accademia.mjs';
+import { articoli } from './articoli.mjs';
 
 // Ogni short con una scheda scritta punta alla sua pagina.
 for (const sc of schede) { const v = video.find((x) => x.id === sc.video); if (v) v.guida = sc.id; }
@@ -59,6 +60,7 @@ ${jsonld}
     <nav class="menu" aria-label="Menu principale">
       ${voce('index.html#temi', 'Temi', 'temi')}
       ${voce('index.html#guide', 'Guide', 'guide')}
+      ${voce('domande.html', 'Domande', 'domande')}
       ${voce('accademia.html', 'Accademia', 'accademia')}
       ${voce('glossario.html', 'Glossario', 'glossario')}
       ${voce('index.html#chi', 'Chi siamo', 'chi')}
@@ -166,6 +168,13 @@ const home = pagina({
   </div>
 </section>
 
+<section aria-labelledby="titolo-domande">
+  <div class="wrap">
+    <div class="sez-titolo"><div><h2 id="titolo-domande">Le domande più cercate</h2><p class="sottotitolo">Risposte dirette, scritte da un elettricista, ai dubbi più comuni su impianto, consumi e fotovoltaico.</p></div><a class="btn vuoto" href="domande.html">Tutte le domande</a></div>
+    <ul class="elenco-domande">${articoli.slice(0, 6).map((a) => `<li><a href="domande/${a.id}.html"><strong>${esc(a.titolo)}</strong><span>${esc(a.risposta.split('. ')[0])}.</span></a></li>`).join('')}</ul>
+  </div>
+</section>
+
 <section class="accademia-home" aria-labelledby="titolo-accademia">
   <div class="wrap">
     <div class="acc-testo">
@@ -235,7 +244,8 @@ const pagineTemi = temi.map((t) => {
 <section><div class="wrap">
   ${vl.length ? `<div class="sez-titolo"><h2>Guide e video lunghi</h2></div><div class="griglia lunghi">${vl.map((v) => scheda(v, '../')).join('\n')}</div>` : ''}
   ${vs.length ? `<div class="sez-titolo" style="margin-top:46px"><h2>Short</h2></div><div class="griglia short">${vs.map((v) => scheda(v, '../')).join('\n')}</div>` : ''}
-  ${vt.length ? '' : vuoto}
+  ${(() => { const at = articoli.filter((a) => a.tema === t.id); return at.length ? `<div class="sez-titolo" style="margin-top:46px"><h2>Domande frequenti</h2></div><ul class="elenco-domande">${at.map((a) => `<li><a href="../domande/${a.id}.html"><strong>${esc(a.titolo)}</strong><span>${esc(a.meta)}</span></a></li>`).join('')}</ul>` : ''; })()}
+  ${vt.length || articoli.some((a) => a.tema === t.id) ? '' : vuoto}
   <div style="margin-top:46px">${bottoniSocial.replace(/btn tt/, 'btn vuoto')}</div>
 </div></section>`,
   })];
@@ -283,10 +293,65 @@ const pagineGuide = guide.map((g) => {
     ${g.breve ? player : ''}
     <div class="box"><h3>In breve</h3><ul>${g.inBreve.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
     ${g.capitoli ? `<div class="box"><h3>Capitoli del video</h3><ol class="capitoli">${g.capitoli.map(([tm, l]) => `<li><time>${tm}</time><span>${esc(l)}</span></li>`).join('')}</ol></div>` : ''}
+    ${(() => { const dq = articoli.filter((q) => (q.correlati || []).includes(g.id)); return dq.length ? `<div class="box"><h3>Domande collegate</h3><ul>${dq.map((q) => `<li><a href="../domande/${q.id}.html">${esc(q.titolo)}</a></li>`).join('')}</ul></div>` : ''; })()}
     ${altri.length ? `<div class="box"><h3>Sullo stesso tema</h3><ul>${altri.map((x) => `<li><a href="${x.guida ? x.guida + '.html' : ytUrl(x)}"${x.guida ? '' : ' rel="noopener"'}>${esc(x.titolo)}</a></li>`).join('')}</ul></div>` : ''}
   </aside>
 </div></section>`,
   })];
+});
+
+// ---------- domande (articoli) ----------
+const nomePagina = (id) => guide.find((g) => g.id === id)?.titolo || id;
+const pagineDomande = articoli.map((a) => {
+  const t = temi.find((x) => x.id === a.tema);
+  const url = SITO + 'domande/' + a.id + '.html';
+  const jsonld = '<script type="application/ld+json">' + JSON.stringify([
+    { '@context': 'https://schema.org', '@type': 'Article', headline: a.titolo, description: a.meta, inLanguage: 'it', mainEntityOfPage: url, image: SITO + 'img/og.jpg', dateModified: new Date().toISOString().slice(0, 10), author: { '@type': 'Organization', name: 'Captain Volt', url: SITO }, publisher: { '@type': 'Organization', name: 'Captain Volt', logo: { '@type': 'ImageObject', url: SITO + 'img/logo.webp' } } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITO },
+      { '@type': 'ListItem', position: 2, name: 'Domande', item: SITO + 'domande.html' },
+      { '@type': 'ListItem', position: 3, name: a.titolo, item: url } ] },
+  ]) + '</script>';
+  const coll = (a.collegate || []).map((id) => articoli.find((x) => x.id === id)).filter(Boolean);
+  return ['domande/' + a.id + '.html', pagina({
+    r: '../', percorso: 'domande/' + a.id + '.html', attivo: 'domande',
+    titolo: a.titolo + ' — Captain Volt', descr: a.meta, jsonld,
+    corpo: `
+<div class="intesta"><div class="wrap">
+  <p class="briciole"><a href="../index.html">Home</a> / <a href="../domande.html">Domande</a> / <a href="../temi/${t.id}.html">${esc(t.titolo)}</a></p>
+  <h1>${esc(a.titolo)}</h1>
+</div></div>
+<section><div class="wrap guida">
+  <article>
+    <div class="risposta"><p class="etich-risposta">In breve</p><p>${esc(a.risposta)}</p></div>
+    ${a.corpo}
+    <h2>Domande frequenti</h2>
+    <div class="faq">${a.faq.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}</div>
+    <div class="box attenzione" style="margin-top:30px"><p><strong>Importante.</strong> ${esc(avviso)}</p></div>
+  </article>
+  <aside>
+    ${a.correlati?.length ? `<div class="box"><h3>Approfondisci</h3><ul>${a.correlati.map((id) => `<li><a href="../guide/${id}.html">${esc(nomePagina(id))}</a></li>`).join('')}</ul></div>` : ''}
+    ${coll.length ? `<div class="box"><h3>Domande collegate</h3><ul>${coll.map((x) => `<li><a href="${x.id}.html">${esc(x.titolo)}</a></li>`).join('')}</ul></div>` : ''}
+    <div class="box"><h3>Guarda i video</h3><p style="margin:0 0 12px">Spiegazioni brevi e senza paroloni, ogni settimana.</p><a class="btn yt" href="${social.youtube}" rel="noopener">${svgYt}YouTube</a></div>
+  </aside>
+</div></section>`,
+  })];
+});
+const pDomande = pagina({
+  r: '', percorso: 'domande.html', attivo: 'domande',
+  titolo: 'Domande frequenti sull’impianto elettrico di casa — Captain Volt',
+  descr: 'Perché salta la corrente, cosa accendere con 3 kW, presa annerita, salvavita che scatta, consumi degli elettrodomestici e fotovoltaico: risposte chiare da un elettricista.',
+  jsonld: '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Domande frequenti', inLanguage: 'it', hasPart: articoli.map((a) => ({ '@type': 'Article', headline: a.titolo, url: SITO + 'domande/' + a.id + '.html' })) }) + '</script>',
+  corpo: `
+<div class="intesta"><div class="wrap">
+  <p class="briciole"><a href="index.html">Home</a></p>
+  <h1>Domande frequenti</h1>
+  <p>Le domande che ci fate più spesso, con una risposta diretta in apertura e tutto quello che serve per capire. Cosa puoi fare in sicurezza, cosa non fare e quando chiamare un elettricista.</p>
+</div></div>
+<section><div class="wrap">
+${temi.map((t) => { const at = articoli.filter((a) => a.tema === t.id); return at.length ? `<div class="sez-titolo" style="margin-top:20px"><h2>${esc(t.titolo)}</h2></div><ul class="elenco-domande">${at.map((a) => `<li><a href="domande/${a.id}.html"><strong>${esc(a.titolo)}</strong><span>${esc(a.meta)}</span></a></li>`).join('')}</ul>` : ''; }).join('\n')}
+</div></section>`,
 });
 
 // ---------- glossario ----------
@@ -304,7 +369,7 @@ const pGloss = pagina({
 </div></div>
 <section><div class="wrap">
   <dl class="glossario">
-${glossario.map((x) => `    <div id="${x.t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}${x.guida ? ` <a href="guide/${x.guida}.html" aria-label="Approfondisci: ${esc(nomeGuida(x.guida))}">Approfondisci →</a>` : ''}</dd></div>`).join('\n')}
+${[...glossario].sort((p, q) => p.t.localeCompare(q.t, 'it')).map((x) => `    <div id="${x.t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}${x.guida ? ` <a href="guide/${x.guida}.html" aria-label="Approfondisci: ${esc(nomeGuida(x.guida))}">Approfondisci →</a>` : ''}${x.art ? ` <a href="domande/${x.art}.html">${esc(articoli.find((y) => y.id === x.art).titolo)} →</a>` : ''}</dd></div>`).join('\n')}
   </dl>
 </div></section>`,
 });
@@ -443,7 +508,7 @@ const p404 = pagina({
   corpo: `<div class="intesta"><div class="wrap"><h1>Questa pagina è saltata</h1><p>Come un salvavita: niente panico. <a style="color:var(--giallo)" href="/captainvolt/">Torna alla home</a>.</p></div></div>`,
 });
 
-const tutte = [['index.html', home], ['accademia.html', pAccademia], ...pagineLezioni, ['glossario.html', pGloss], ...pagineTemi, ...pagineGuide, ['404.html', p404]];
+const tutte = [['index.html', home], ['accademia.html', pAccademia], ...pagineLezioni, ['glossario.html', pGloss], ['domande.html', pDomande], ...pagineDomande, ...pagineTemi, ...pagineGuide, ['404.html', p404]];
 for (const [file, html] of tutte) await fs.writeFile(new URL(file, import.meta.url), html);
 
 const oggi = new Date().toISOString().slice(0, 10);
